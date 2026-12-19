@@ -16,7 +16,13 @@ function saveAndRender() {
   list.innerHTML = visible
     .map(
       (item) =>
-        `<li><span><strong>[${item.bucket}]</strong> ${item.title}</span><span>${item.amount}</span></li>`
+        `<li>
+          <span><strong>[${item.bucket}]</strong> ${item.title}</span>
+          <span>
+            ${item.amount}
+            <button data-delete="${item.id}">x</button>
+          </span>
+        </li>`
     )
     .join("");
 }
