@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work & Cash Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Work & Cash Tracker</h1>
+    <p id="fx-rate">Rate: loading...</p>
+  </header>
+  <main>
+    <form id="entry-form">
+      <input id="title" placeholder="Task or item (e.g., API drill)" required />
+      <input id="amount" type="number" step="0.01" placeholder="BDT or hours" required />
+      <select id="bucket">
+        <option value="work">Work</option>
+        <option value="money">Money</option>
+        <option value="health">Health</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+    <div id="filters">
+      <button data-filter="all">All</button>
+      <button data-filter="work">Work</button>
+      <button data-filter="money">Money</button>
+      <button data-filter="health">Health</button>
+    </div>
+    <ul id="list"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
