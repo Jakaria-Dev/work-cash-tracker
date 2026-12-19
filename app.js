@@ -41,3 +41,23 @@ filters.addEventListener("click", (e) => {
 });
 
 saveAndRender();
+
+const fxRateEl = document.getElementById("fx-rate");
+
+async function loadRate() {
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/USD");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const bdt = data.rates?.BDT;
+    if (!bdt) throw new Error("Missing BDT rate");
+
+    fxRateEl.textContent = `Rate: 1 USD = ${bdt.toFixed(2)} BDT`;
+  } catch (err) {
+    fxRateEl.textContent = "Rate: offline (using manual entry)";
+    console.error("FX fetch failed:", err);
+  }
+}
+
+loadRate();
